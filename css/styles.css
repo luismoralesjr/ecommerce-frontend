@@ -1,0 +1,550 @@
+/* ------------------------------------- */
+/* 0. NOTA IMPORTANTE: LA FUENTE 'MONTSERRAT' SE IMPORTA VÍA HTML PARA MEJOR RENDIMIENTO */
+/* ------------------------------------- */
+
+/* ------------------------------------- */
+/* 1. RESET Y ESTILOS BASE */
+/* ------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Montserrat', sans-serif; /* Fuente principal */
+    background-color: #f4f4f9;
+    line-height: 1.6;
+    color: #333;
+}
+
+h1, h2, h3 {
+    font-weight: 700; /* Peso de fuente audaz para títulos */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.container h1 {
+    margin-bottom: 25px;
+    font-size: 2.2em;
+    text-align: center;
+}
+
+/* Estilo para los botones de Compra */
+.btn-buy, .btn-add-to-cart, .btn-buy-now {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-buy, .btn-add-to-cart {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-buy:hover, .btn-add-to-cart:hover {
+    background-color: #1e7e34;
+    transform: translateY(-1px);
+}
+
+.btn-buy-now {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.btn-buy-now:hover {
+    background-color: #e0a800;
+    transform: translateY(-1px);
+}
+
+
+/* ------------------------------------- */
+/* 2. BARRA DE NAVEGACIÓN (HEADER) */
+/* ------------------------------------- */
+.header {
+    background-color: #222; 
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.6em;
+    font-weight: 700;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: background-color 0.3s;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    background-color: #444;
+    border-radius: 4px;
+}
+
+/* ------------------------------------- */
+/* 3. GRID DE PRODUCTOS (INDEX.HTML) */
+/* ------------------------------------- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.product-card {
+    background-color: white;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+    width: 100%;
+    height: 250px; 
+    object-fit: cover; 
+    border-radius: 8px 8px 0 0;
+    transition: transform 0.3s ease-in-out;
+}
+
+.product-info {
+    padding: 20px 15px; 
+    text-align: center;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-title {
+    margin-bottom: 10px;
+}
+
+.product-title a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.product-price {
+    font-size: 1.6em;
+    color: #dc3545; 
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* ------------------------------------- */
+/* 4. DETALLE DEL PRODUCTO (PRODUCT-DETAIL.HTML) */
+/* ------------------------------------- */
+
+.product-detail-main {
+    padding-top: 40px;
+}
+
+.product-detail-container {
+    display: flex; 
+    gap: 40px;
+    background-color: white;
+    padding: 40px; 
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.product-images {
+    flex: 2; 
+    text-align: center;
+}
+
+.main-image {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 12px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 15px;
+    border: none;
+}
+
+.product-info-detail {
+    flex: 3; 
+}
+
+.detail-title {
+    font-size: 2.8em;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.product-price-detail {
+    font-size: 3.5em; 
+    color: #dc3545; 
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.additional-info {
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid #ddd;
+}
+
+.additional-info ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.additional-info ul li {
+    background: #e9ecef;
+    margin-bottom: 5px;
+    padding: 10px;
+    border-radius: 3px;
+    font-size: 0.95em;
+}
+
+.option-group {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+}
+
+.option-group label {
+    margin-right: 15px;
+}
+
+.option-group input[type="number"] {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    width: 80px;
+}
+
+.btn-add-to-cart {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1.2em;
+    margin-right: 15px;
+}
+
+/* ------------------------------------- */
+/* 5. PIE DE PÁGINA (FOOTER) */
+/* ------------------------------------- */
+.footer {
+    background-color: #222;
+    color: #ccc;
+    padding-top: 40px;
+    margin-top: 50px;
+    font-size: 0.9em;
+}
+
+.footer-content {
+    display: flex; /* Habilita el diseño en columnas */
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #333;
+}
+
+.footer-section {
+    flex-basis: 30%; /* Cada sección ocupa aproximadamente un tercio */
+    padding: 0 10px;
+}
+
+.footer-section h3 {
+    color: white;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.footer-section p {
+    margin-bottom: 8px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 2;
+    transition: color 0.2s;
+}
+
+.footer-section ul li a:hover {
+    color: #007bff; /* Color de acento al pasar el mouse */
+}
+
+/* Estilos de Iconos de Redes Sociales */
+.social-icons a {
+    color: white;
+    font-size: 1.5em;
+    margin-right: 15px;
+    transition: color 0.2s;
+}
+
+.social-icons a:hover {
+    color: #007bff;
+}
+
+/* Barra inferior de Derechos de Autor */
+.footer-bottom {
+    background-color: #1a1a1a;
+    color: #888;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.85em;
+}
+
+.footer-bottom p {
+    margin: 5px 0;
+}
+
+
+/* Media Query para responsividad del Footer */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column; /* Apila las secciones verticalmente en móviles */
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-section {
+        flex-basis: 100%;
+        margin-bottom: 30px;
+    }
+
+    .social-icons {
+        margin-top: 10px;
+    }
+}
+/* ------------------------------------- */
+/* 6. ESTILOS DE CARRO DE COMPRAS (CART.HTML) */
+/* ------------------------------------- */
+
+.cart-content {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.cart-items {
+    flex: 3; 
+}
+
+.cart-summary {
+    flex: 1; 
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.cart-summary h2 {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.total-line {
+    font-size: 1.4em;
+    color: #dc3545;
+    padding-top: 10px;
+    border-top: 1px dashed #ccc;
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+.btn-checkout {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.cart-table th, .cart-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-table th {
+    background-color: #f8f8f8;
+    font-weight: 700;
+    color: #333;
+}
+
+.product-cell {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.product-cell img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.quantity-input {
+    width: 60px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 1.2em;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.btn-remove:hover {
+    opacity: 1;
+}
+
+
+/* ------------------------------------- */
+/* 7. MEDIA QUERIES (RESPONSIVE) */
+/* ------------------------------------- */
+
+@media (max-width: 900px) {
+    /* Diseño de detalle de producto en móvil */
+    .product-detail-container {
+        flex-direction: column;
+    }
+
+    .btn-add-to-cart, .btn-buy-now {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    /* Diseño del carrito en móvil */
+    .cart-content {
+        flex-direction: column;
+    }
+    
+    .cart-summary {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Navegación básica en móvil */
+    .navbar {
+        flex-direction: column;
+        padding-bottom: 15px;
+    }
+
+    .nav-links {
+        padding-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links li {
+        margin: 5px 8px;
+    }
+    
+    /* El grid de productos tendrá solo 1 columna en pantallas muy pequeñas */
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Adaptación de la tabla del carro en móviles */
+    .cart-table, .cart-table tbody, .cart-table tr, .cart-table td {
+        display: block; 
+    }
+
+    .cart-table thead {
+        display: none; 
+    }
+    
+    .cart-table tr {
+        border: 1px solid #ddd;
+        margin-bottom: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .cart-table td {
+        border-bottom: none;
+        width: 50%; 
+        text-align: center;
+        padding: 10px 5px;
+    }
+
+    .cart-table td:nth-child(1) { 
+        width: 100%;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+}
